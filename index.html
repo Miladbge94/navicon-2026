@@ -363,8 +363,8 @@ footer h3{margin-top:0;font-size:18px}
       <figcaption>Stations coloured by height; typically about 17&nbsp;km from the nearest station.</figcaption></figure>
     <div class="chips"><b style="color:var(--navy)">Different weather conditions:</b><span><i style="background:var(--A)"></i>dry</span><span><i style="background:var(--B)"></i>transitional</span><span><i style="background:var(--C)"></i>humid</span><span><i style="background:var(--D)"></i>severe</span></div>
     <h3>The processing chain</h3>
-    <figure class="fig narrow"><a href="assets/pipeline.webp"><img src="assets/pipeline.webp" alt="Processing chain from the low-cost stations and orbit and clock products to the zenith wet delay" loading="lazy"></a>
-      <figcaption>Observations from the low-cost network and precise orbit and clock products go through PPP in RTKLIB, forward and backward, giving the zenith total delay with its uncertainty; removing the hydrostatic delay gives the zenith wet delay.</figcaption></figure>
+    <figure class="fig"><a href="assets/pipeline_phd.webp"><img src="assets/pipeline_phd.webp" alt="GNSS PPP processing pipeline from the low-cost stations to the zenith wet delay and water vapour" width="1007" height="565" loading="lazy"></a>
+      <figcaption>The automated processing chain, run for every station and day on the PoliTo HPC cluster. Tap to enlarge.</figcaption></figure>
     <h3>Why a dense network matters</h3>
     <figure class="fig"><a href="assets/zwd_surge.webp"><img src="assets/zwd_surge.webp" alt="Observed wet delay at three stations compared with a climatology model" loading="lazy"></a>
       <figcaption>Observed wet delay at three stations against a climatology model (dashed): the real water vapour can surge within hours, which a climatology model cannot follow.</figcaption></figure>
