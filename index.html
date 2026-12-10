@@ -264,6 +264,7 @@ footer h3{margin-top:0;font-size:18px}
 .alti input[type=range]::-webkit-slider-runnable-track{background:linear-gradient(90deg,#f3a46c var(--p,50%),rgba(255,255,255,.3) var(--p,50%))}
 .alti .small{color:#c3cfe0}
 .qrcard{display:flex;gap:14px;align-items:center}
+.galgrid{columns:2 220px;column-gap:12px}.galgrid figure{break-inside:avoid;margin:0 0 12px;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}.galgrid figcaption{padding:8px 11px 10px;font-size:13.5px;color:var(--muted);line-height:1.4}
 
 /* ===== poster home (PhD Day style) ===== */
 .poster-wrap{background:#dfe6ef}
@@ -344,7 +345,7 @@ footer h3{margin-top:0;font-size:18px}
   <div class="hintchip" id="hintchip">Tap any section to explore · pinch to zoom</div>
   <nav class="quick wrap" aria-label="Poster sections">
     <a href="#/s1"><b>1</b>Measure</a><a href="#/s2"><b>2</b>Accelerate</a><a href="#/s3"><b>3</b>Moving maps</a><a href="#/s4"><b>4</b>Serve</a>
-    <a class="hotq" href="#/clock">Correction clock</a><a class="hotq" href="#/flight">&#9992; Flight through the troposphere</a><a href="#/refs">References</a>
+    <a class="hotq" href="#/clock">Correction clock</a><a class="hotq" href="#/flight">&#9992; Flight through the troposphere</a><a href="#/gallery">Gallery: Prali station</a><a href="#/refs">References</a>
   </nav>
 </main>
 <article id="s1" class="page">
@@ -361,6 +362,17 @@ footer h3{margin-top:0;font-size:18px}
     <figure class="fig narrow"><a href="assets/station_map.webp"><img src="assets/station_map.webp" alt="Map of the CentipedeRTK stations over France, coloured by height." loading="lazy"></a>
       <figcaption>Stations coloured by height; typically about 17&nbsp;km from the nearest station.</figcaption></figure>
     <div class="chips"><b style="color:var(--navy)">Different weather conditions:</b><span><i style="background:var(--A)"></i>dry</span><span><i style="background:var(--B)"></i>transitional</span><span><i style="background:var(--C)"></i>humid</span><span><i style="background:var(--D)"></i>severe</span></div>
+    <h3>The processing chain</h3>
+    <figure class="fig narrow"><a href="assets/pipeline.webp"><img src="assets/pipeline.webp" alt="Processing chain from the low-cost stations and orbit and clock products to the zenith wet delay" loading="lazy"></a>
+      <figcaption>Observations from the low-cost network and precise orbit and clock products go through PPP in RTKLIB, forward and backward, giving the zenith total delay with its uncertainty; removing the hydrostatic delay gives the zenith wet delay.</figcaption></figure>
+    <h3>Why a dense network matters</h3>
+    <figure class="fig"><a href="assets/zwd_surge.webp"><img src="assets/zwd_surge.webp" alt="Observed wet delay at three stations compared with a climatology model" loading="lazy"></a>
+      <figcaption>Observed wet delay at three stations against a climatology model (dashed): the real water vapour can surge within hours, which a climatology model cannot follow.</figcaption></figure>
+    <figure class="fig"><a href="assets/zwd_height.webp"><img src="assets/zwd_height.webp" alt="Wet delay against station height with an exponential fit, 15 January 2025" loading="lazy"></a>
+      <figcaption>The wet delay falls roughly exponentially with height, here on a dry winter day (15 January 2025). This is why the maps model station height.</figcaption></figure>
+    <figure class="fig"><a href="assets/zwd_pwv_points.webp"><img src="assets/zwd_pwv_points.webp" alt="Wet delay and water vapour at every station, 15 January 2025" loading="lazy"></a>
+      <figcaption>Wet delay and water vapour at every station, 15 January 2025.</figcaption></figure>
+    <p><a class="btn" href="#/gallery">See a new low-cost station being installed (gallery) ›</a></p>
   </div>
 </section>
   <div class="wrap"><div class="nextnav"><a class="" href="#/s2">2 Accelerate ›</a><a class="" href="#//">Poster</a></div></div>
@@ -390,16 +402,13 @@ footer h3{margin-top:0;font-size:18px}
   <div class="wrap">
     <div class="sec-head"><span class="badge" aria-hidden="true">3</span><span class="tag">Map</span></div>
     <h2>From stations to a continuous map, hour by hour</h2>
-    <p>Press play: the network maps the water vapour over all of France every hour, from its own stations alone. Compare a stormy summer day with a dry winter day.</p>
-    <div class="player" id="player">
-      <div class="tabs" id="daytabs"></div>
-      <div class="frame"><img id="mapimg" alt="Hourly water-vapour map over France" width="960" height="750"><span class="clockbadge" id="mapclock">12:00 UTC</span></div>
-      <div class="ctrl"><button type="button" id="mapplay" aria-label="Play">&#9654;</button>
-        <input type="range" id="maphour" min="0" max="22" value="11" aria-label="Hour of the day"></div>
-      <img class="cbar" id="mapcbar" alt="Colour scale, PWV in millimetres">
-      <p class="small" id="mapinfo" style="text-align:center;margin:4px 0 0"></p>
+    <p>The network maps the water vapour over all of France every hour, from its own stations alone. Compare a stormy summer day with a dry winter day.</p>
+    <div class="player">
+      <div class="tabs" id="daytabs"><button type="button" class="on" data-src="assets/maps/pwv_2025-08-31.webp" data-cbar="assets/maps/2025-08-31/cbar.png">31 August 2025, severe weather</button><button type="button" data-src="assets/maps/pwv_2025-01-15.webp" data-cbar="assets/maps/2025-01-15/cbar.png">15 January 2025, dry winter</button></div>
+      <div class="frame"><img id="mapanim" src="assets/maps/pwv_2025-08-31.webp" alt="Animation of hourly water-vapour maps over France" width="800" height="625"></div>
+      <img class="cbar" id="mapcbar" src="assets/maps/2025-08-31/cbar.png" alt="Colour scale, PWV in millimetres">
     </div>
-    <p class="small">Kriged water vapour (PWV, mm) from the forward solution, which uses past data only, as a real-time service would (here simulated with final orbits and clocks). One-hour mean around each full hour, one variogram per day. Dots: low-cost stations. Each day has its own colour scale. Maps start at 02 UTC, because the filter restarts at midnight and needs about an hour to settle.</p>
+    <p class="small">Kriged water vapour (PWV, mm) through the day, from the forward solution, which uses past data only, as a real-time service would (here simulated with final orbits and clocks). Dots: low-cost stations. Each day has its own colour scale.</p>
     <h3>Next to the ERA5 reanalysis</h3>
     <div class="zoom2"><div><b>(a) Low-cost network, kriged</b><img src="assets/zoom_a.webp" alt="Zoom on south-east France from the low-cost network" loading="lazy"></div>
       <div><b>(b) ERA5 reanalysis (0.25° grid)</b><img src="assets/zoom_b.webp" alt="Zoom on south-east France from ERA5" loading="lazy"></div></div>
@@ -407,6 +416,11 @@ footer h3{margin-top:0;font-size:18px}
     <p class="small">31 August 2025, around 12 UTC (a severe-weather day), same colour scale. Using only its own stations, the network (a) shows the same broad pattern as ERA5 (b), with lower values in the core of the moist band.</p>
     <div class="eq" aria-label="Height-aware regression kriging"><div class="m"><span style="position:relative;display:inline-block"><i>Z</i><span style="position:absolute;left:.38em;top:-.5em;font-size:.85em">ˆ</span></span>(<i>x</i>) = [<i>a</i> + <i>b</i>Δ<i>λ</i> + <i>c</i>Δ<i>φ</i>]&#8202;<i>e</i><sup>−<i>h</i>/<i>H</i><sub>s</sub></sup> + Σ<sub><i>i</i></sub>&#8202;<i>w</i><sub><i>i</i></sub>[<i>Z</i>(<i>x</i><sub><i>i</i></sub>) − <i>m</i>(<i>x</i><sub><i>i</i></sub>)]</div></div>
     <p class="small"><b>Height-aware regression kriging.</b> Z: zenith wet delay. Drift × exponential decay with height (least squares), then ordinary kriging of the station residuals [9].</p>
+    <h3>How the map is built</h3>
+    <figure class="fig"><a href="assets/kriging_steps.webp"><img src="assets/kriging_steps.webp" alt="Kriging steps: wet delay at the stations, residuals after the trend, final map" loading="lazy"></a>
+      <figcaption>31 August 2025, 12 UTC: remove the height-aware trend, krige the residuals, add the trend back.</figcaption></figure>
+    <figure class="fig"><a href="assets/variograms.webp"><img src="assets/variograms.webp" alt="Semivariograms of the wet delay before and after removing the trend, dry and severe day" loading="lazy"></a>
+      <figcaption>Variograms of the wet delay before and after removing the trend, on a dry and a severe day, with the gaussian model used to krige the residuals at 12 UTC. The model is fitted over all distances; the short distances, which matter most for kriging, are matched closely.</figcaption></figure>
   </div>
 </section>
   <div class="wrap"><div class="nextnav"><a class="" href="#/s4">4 Serve ›</a><a class="o" href="#/clock">Correction clock ›</a></div></div>
@@ -525,6 +539,27 @@ footer h3{margin-top:0;font-size:18px}
 </section>
   <div class="wrap"><div class="nextnav"><a class="" href="#/refs">References ›</a><a class="" href="#//">Poster</a></div></div>
 </article>
+<article id="gallery" class="page">
+  <div class="wrap"><a class="back" href="#/">&#8249; Back to the poster</a></div>
+<section id="gallery">
+  <div class="wrap">
+    <div class="sec-head"><span class="tag">Gallery</span></div>
+    <h2>A new low-cost station at Prali</h2>
+    <p>The network keeps growing. These photos show the installation of a new low-cost GNSS station at <b>Prali</b>, in the Alps: the same kind of affordable hardware the whole research relies on, now adding a high-altitude site where water vapour is hardest to capture.</p>
+    <div class="galgrid">
+      <figure><a href="assets/gallery/prali_1.webp"><img src="assets/gallery/prali_1.webp" alt="The new station on the roof of a chairlift station" loading="lazy"></a><figcaption>The new low-cost GNSS station at Prali, on the roof of a chairlift station, with a clear view of the sky.</figcaption></figure>
+      <figure><a href="assets/gallery/prali_2.webp"><img src="assets/gallery/prali_2.webp" alt="The antenna on its mast" loading="lazy"></a><figcaption>The antenna on its mast, mounted above the roof line.</figcaption></figure>
+      <figure><a href="assets/gallery/prali_3.webp"><img src="assets/gallery/prali_3.webp" alt="Inside the enclosure" loading="lazy"></a><figcaption>Inside the enclosure: a Raspberry Pi and a low-cost GNSS receiver running the base-station software.</figcaption></figure>
+      <figure><a href="assets/gallery/prali_4.webp"><img src="assets/gallery/prali_4.webp" alt="First fix in the RTKBase interface" loading="lazy"></a><figcaption>First fix: satellite signal strengths and the station position in the RTKBase web interface.</figcaption></figure>
+      <figure><a href="assets/gallery/prali_5.webp"><img src="assets/gallery/prali_5.webp" alt="The new base on the station map" loading="lazy"></a><figcaption>The new base on the map of GNSS stations.</figcaption></figure>
+      <figure><a href="assets/gallery/prali_6.webp"><img src="assets/gallery/prali_6.webp" alt="The chairlift station" loading="lazy"></a><figcaption>The site: the chairlift station and its surroundings.</figcaption></figure>
+      <figure><a href="assets/gallery/prali_7.webp"><img src="assets/gallery/prali_7.webp" alt="The chairlift line and mountains" loading="lazy"></a><figcaption>The chairlift line, with the mountains around Prali.</figcaption></figure>
+      <figure><a href="assets/gallery/prali_8.webp"><img src="assets/gallery/prali_8.webp" alt="The upper station building" loading="lazy"></a><figcaption>The upper station building and the lift structure.</figcaption></figure>
+    </div>
+  </div>
+</section>
+  <div class="wrap"><div class="nextnav"><a class="" href="#/s1">1 Measure ›</a><a class="" href="#//">Poster</a></div></div>
+</article>
 <article id="refs" class="page">
   <div class="wrap"><a class="back" href="#/">&#8249; Back to the poster</a></div>
 <section id="refs">
@@ -553,7 +588,7 @@ footer h3{margin-top:0;font-size:18px}
   <div class="wrap">
     <h3>Contact</h3>
     <p class="contact"><b>Milad Bagheri</b>, <a href="mailto:milad.bagheri@polito.it">milad.bagheri@polito.it</a><br>Paolo Dabove, <a href="mailto:paolo.dabove@polito.it">paolo.dabove@polito.it</a><br>Dept. of Environment, Land and Infrastructure Engineering (DIATI), Politecnico di Torino, Torino, Italy</p>
-    <p><b>Acknowledgment.</b> Carried out within the SPACE IT UP! project funded by the Italian Space Agency (ASI), CUP E53C24000300006, and the Earth Observation Fund of the Presidency of the Council of Ministers.</p>
+    <p><b>Acknowledgment.</b> This study was carried out within the Space It Up project funded by the Italian Space Agency, ASI, and the Ministry of University and Research, MUR, under contract n. 2024-5-E.0, CUP n. I53D24000060005.</p>
     <div class="logos">
       <img class="wide" src="assets/logo_polito_diati.webp" width="586" height="120" alt="Politecnico di Torino, DIATI" loading="lazy">
       <img src="assets/logo_asi.webp" width="256" height="120" alt="Agenzia Spaziale Italiana" loading="lazy">
@@ -571,25 +606,12 @@ window.MAPDAYS = [{"date": "2025-08-31", "label": "31 August 2025, severe weathe
 var NS='http://www.w3.org/2000/svg';
 var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 function el(tag,attrs,parent){var e=document.createElementNS(NS,tag);for(var k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e}
-/* ================= map player ================= */
+/* ================= map animation: day tabs ================= */
 (function(){
-  var days=window.MAPDAYS||[];if(!days.length)return;
-  var img=document.getElementById('mapimg'),clk=document.getElementById('mapclock'),sl=document.getElementById('maphour'),
-      btn=document.getElementById('mapplay'),cbar=document.getElementById('mapcbar'),info=document.getElementById('mapinfo'),tabs=document.getElementById('daytabs');
-  var di=0,k=0,timer=null;
-  function pad(n){return (n<10?'0':'')+n}
-  function show(){var d=days[di];k=Math.max(0,Math.min(d.hours.length-1,k));var h=d.hours[k];
-    img.src='assets/maps/'+d.date+'/h'+pad(h)+'.webp';clk.textContent=pad(h)+':00 UTC';sl.max=d.hours.length-1;sl.value=k;
-    sl.style.setProperty('--p',(k/(d.hours.length-1)*100)+'%');cbar.src='assets/maps/'+d.date+'/cbar.png';
-    info.textContent=d.label+' · '+d.n[k]+' stations';}
-  days.forEach(function(d,i){var b=document.createElement('button');b.type='button';b.textContent=d.label;b.addEventListener('click',function(){di=i;
-    tabs.querySelectorAll('button').forEach(function(x,j){x.classList.toggle('on',j===i)});show()});if(!i)b.classList.add('on');tabs.appendChild(b);
-    d.hours.forEach(function(h){var p=new Image();p.src='assets/maps/'+d.date+'/h'+pad(h)+'.webp'})});
-  function stop(){clearInterval(timer);timer=null;btn.innerHTML='&#9654;';btn.setAttribute('aria-label','Play')}
-  btn.addEventListener('click',function(){if(timer){stop();return}btn.innerHTML='&#10074;&#10074;';btn.setAttribute('aria-label','Pause');
-    timer=setInterval(function(){k=(k+1)%days[di].hours.length;show()},650)});
-  sl.addEventListener('input',function(){stop();k=+sl.value;show()});
-  k=days[0].hours.indexOf(12);if(k<0)k=0;show();
+  var tabs=document.getElementById('daytabs');if(!tabs)return;
+  var img=document.getElementById('mapanim'),cb=document.getElementById('mapcbar');
+  tabs.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){img.src=b.dataset.src;cb.src=b.dataset.cbar;
+    tabs.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)})})});
 })();
 
 /* ================= flight: wet delay above an altitude ================= */
@@ -801,14 +823,13 @@ else{set(nearest(6),false)}
   window.addEventListener('scroll',function(){if(window.scrollY>200)hint.classList.add('off')},{passive:true});
   setTimeout(function(){hint.classList.add('off')},9000);
   /* router */
-  var pages=['home','s1','s2','s3','s4','clock','flight','next','refs'],cur='home',lastHome=0;
+  var pages=['home','s1','s2','s3','s4','clock','flight','next','refs','gallery'],cur='home',lastHome=0;
   function route(){if(cur==='home')lastHome=window.scrollY;var h=location.hash.replace(/^#\/?/,'').split('?')[0]||'home';if(pages.indexOf(h)<0)h='home';
     pages.forEach(function(p){document.getElementById(p).classList.toggle('on',p===h)});
     window.scrollTo(0,h==='home'?lastHome:0);cur=h;
     var fx=document.getElementById('fx');if(h==='home'){fx.unpauseAnimations&&!reduce&&fx.unpauseAnimations()}else{fx.pauseAnimations&&fx.pauseAnimations()}
     var v=document.getElementById('reel');if(v&&h!=='flight')v.pause();
-    if(h==='s3'){var b=document.getElementById('mapplay');if(b&&b.getAttribute('aria-label')==='Play'&&!reduce)b.click()}
-    else{var b2=document.getElementById('mapplay');if(b2&&b2.getAttribute('aria-label')==='Pause')b2.click()}}
+  }
   window.addEventListener('hashchange',route);route();
 })();
 
