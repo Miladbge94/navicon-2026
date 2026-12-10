@@ -264,6 +264,12 @@ footer h3{margin-top:0;font-size:18px}
 .alti input[type=range]::-webkit-slider-runnable-track{background:linear-gradient(90deg,#f3a46c var(--p,50%),rgba(255,255,255,.3) var(--p,50%))}
 .alti .small{color:#c3cfe0}
 .qrcard{display:flex;gap:14px;align-items:center}
+.s10head{font-weight:700;font-size:14px;color:var(--navy);padding:10px 12px 0;text-align:center}
+.s10grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:center;padding:8px 10px 10px}
+@media(max-width:560px){.s10grid{grid-template-columns:1fr}}
+.plab{text-align:center;font-weight:700;font-size:13px;margin-bottom:4px}
+.gifcrop{position:relative;aspect-ratio:709.6/489;overflow:hidden;background:#fff}
+.gifcrop img{position:absolute;max-width:none;width:114.15%;height:128.83%;left:-11.02%;top:-20.04%}
 .galgrid{columns:2 220px;column-gap:12px}.galgrid figure{break-inside:avoid;margin:0 0 12px;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}.galgrid figcaption{padding:8px 11px 10px;font-size:13.5px;color:var(--muted);line-height:1.4}
 
 /* ===== poster home (PhD Day style) ===== */
@@ -417,6 +423,14 @@ footer h3{margin-top:0;font-size:18px}
     <div class="eq" aria-label="Height-aware regression kriging"><div class="m"><span style="position:relative;display:inline-block"><i>Z</i><span style="position:absolute;left:.38em;top:-.5em;font-size:.85em">ˆ</span></span>(<i>x</i>) = [<i>a</i> + <i>b</i>Δ<i>λ</i> + <i>c</i>Δ<i>φ</i>]&#8202;<i>e</i><sup>−<i>h</i>/<i>H</i><sub>s</sub></sup> + Σ<sub><i>i</i></sub>&#8202;<i>w</i><sub><i>i</i></sub>[<i>Z</i>(<i>x</i><sub><i>i</i></sub>) − <i>m</i>(<i>x</i><sub><i>i</i></sub>)]</div></div>
     <p class="small"><b>Height-aware regression kriging.</b> Z: zenith wet delay. Drift × exponential decay with height (least squares), then ordinary kriging of the station residuals [9].</p>
     <h3>How the map is built</h3>
+    <figure class="fig">
+      <div class="s10head">Joint 3D fit &nbsp;<i>Z</i> = <i>P</i>(λ, φ) · <i>e</i><sup>−<i>h</i>/<i>H</i><sub>s</sub></sup> &nbsp;·&nbsp; 15 January 2025, dry winter</div>
+      <div class="s10grid">
+        <div><div class="plab">(a) Stations and the fitted trend surfaces at different heights</div><div class="gifcrop"><img src="assets/rotation3d.gif" alt="Rotating 3D view of station wet delay with the fitted joint trend surfaces at different elevations, 15 January 2025" loading="lazy"></div></div>
+        <div><a href="assets/joint3d_b.webp"><img src="assets/joint3d_b.webp" alt="Predicted against observed wet delay for the joint 3D model" loading="lazy"></a></div>
+      </div>
+      <figcaption>One joint model of longitude, latitude and height describes the wet-delay field: (a) the stations with the trend surfaces at several heights, rotating; (b) predicted against observed wet delay. This illustration uses a quadratic horizontal drift.</figcaption>
+    </figure>
     <figure class="fig"><a href="assets/kriging_steps.webp"><img src="assets/kriging_steps.webp" alt="Kriging steps: wet delay at the stations, residuals after the trend, final map" loading="lazy"></a>
       <figcaption>31 August 2025, 12 UTC: remove the height-aware trend, krige the residuals, add the trend back.</figcaption></figure>
     <figure class="fig"><a href="assets/variogram_phd.webp"><img src="assets/variogram_phd.webp" alt="Variograms of the wet delay before and after removing the trend for a dry, a humid and an extreme day" loading="lazy"></a>
